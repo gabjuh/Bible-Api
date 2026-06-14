@@ -1,0 +1,10 @@
+zips/
+bibles/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.SQLite3
+*.sqlite3
+*.db
+.DS_Store

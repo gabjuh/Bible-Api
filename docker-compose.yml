@@ -1,0 +1,18 @@
+services:
+  bible-api:
+    build: .
+    ports:
+      - "7777:7777"
+    volumes:
+      - ./zips:/app/zips:ro
+      - ./bibles:/app/bibles
+    restart: always
+    environment:
+      WORKERS: "4"
+      PORT: "7777"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:7777/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
